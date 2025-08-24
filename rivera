@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kocam Immo - Votre Partenaire Immobilier de Confiance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .hero-gradient { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex items-center">
+                        <svg width="40" height="40" viewBox="0 0 40 40" class="mr-3">
+                            <!-- Fond du logo -->
+                            <circle cx="20" cy="20" r="20" fill="#2563eb"/>
+                            <!-- Maison principale -->
+                            <path d="M8 24 L20 12 L32 24 L32 32 L8 32 Z" fill="#ffffff"/>
+                            <!-- Toit -->
+                            <path d="M6 24 L20 10 L34 24 L32 24 L20 12 L8 24 Z" fill="#1d4ed8"/>
+                            <!-- Porte -->
+                            <rect x="17" y="26" width="6" height="6" fill="#1d4ed8"/>
+                            <!-- Poignée -->
+                            <circle cx="21.5" cy="29" r="0.5" fill="#ffffff"/>
+                            <!-- Fenêtres -->
+                            <rect x="11" y="20" width="4" height="4" fill="#3b82f6" rx="0.5"/>
+                            <rect x="25" y="20" width="4" height="4" fill="#3b82f6" rx="0.5"/>
+                            <!-- Croix des fenêtres -->
+                            <line x1="13" y1="20" x2="13" y2="24" stroke="#ffffff" stroke-width="0.5"/>
+                            <line x1="11" y1="22" x2="15" y2="22" stroke="#ffffff" stroke-width="0.5"/>
+                            <line x1="27" y1="20" x2="27" y2="24" stroke="#ffffff" stroke-width="0.5"/>
+                            <line x1="25" y1="22" x2="29" y2="22" stroke="#ffffff" stroke-width="0.5"/>
+                            <!-- Cheminée -->
+                            <rect x="26" y="14" width="3" height="6" fill="#dc2626"/>
+                            <rect x="25.5" y="13.5" width="4" height="1" fill="#dc2626"/>
+                        </svg>
+                        <span class="text-2xl font-bold text-blue-600">Kocam Immo</span>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#accueil" class="text-gray-700 hover:text-blue-600 px-3 py-2 font-medium transition-colors">Accueil</a>
+                        <a href="#biens" class="text-gray-700 hover:text-blue-600 px-3 py-2 font-medium transition-colors">Nos Biens</a>
+                        <a href="#services" class="text-gray-700 hover:text-blue-600 px-3 py-2 font-medium transition-colors">Services</a>
+                        <a href="#apropos" class="text-gray-700 hover:text-blue-600 px-3 py-2 font-medium transition-colors">À Propos</a>
+                        <a href="#contact" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-blue-600">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#accueil" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Accueil</a>
+                <a href="#biens" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Nos Biens</a>
+                <a href="#services" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Services</a>
+                <a href="#apropos" class="block px-3 py-2 text-gray-700 hover:text-blue-600">À Propos</a>
+                <a href="#contact" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero-gradient pt-16 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">
+                    Trouvez Votre Maison de Rêve
+                </h1>
+                <p class="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
+                    Kocam Immo vous accompagne dans tous vos projets immobiliers avec expertise et professionnalisme
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="scrollToSection('biens')" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                        Voir nos biens
+                    </button>
+                    <button onclick="scrollToSection('contact')" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors">
+                        Nous contacter
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Bar -->
+    <section class="bg-white py-8 shadow-lg -mt-10 relative z-10">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="bg-gray-50 rounded-lg p-6">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Type</label>
+                        <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option>Appartement</option>
+                            <option>Maison</option>
+                            <option>Villa</option>
+                            <option>Studio</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Ville</label>
+                        <input type="text" placeholder="Entrez une ville" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Budget max</label>
+                        <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option>100 000 000 GNF</option>
+                            <option>200 000 000 GNF</option>
+                            <option>350 000 000 GNF</option>
+                            <option>500 000 000 GNF+</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button class="w-full bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold">
+                            🔍 Rechercher
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Properties -->
+    <section id="biens" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Nos Biens d'Exception</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Découvrez notre sélection de propriétés soigneusement choisies</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Property 1 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-gray-100 overflow-hidden">
+                        <div class="w-full h-full bg-gradient-to-br from-orange-200 via-yellow-100 to-red-200 flex items-center justify-center relative">
+                            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDQwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjODdDRUVCIi8+CjxjaXJjbGUgY3g9IjM1MCIgY3k9IjMwIiByPSIxNSIgZmlsbD0iI0ZGRDcwMCIgZmlsbC1vcGFjaXR5PSIwLjgiLz4KPHJlY3QgeT0iMTYwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjQ0Q4NTNGIi8+CjxyZWN0IHg9IjYwIiB5PSI3MCIgd2lkdGg9IjI4MCIgaGVpZ2h0PSI5MCIgZmlsbD0iI0Y1RjVEQyIvPgo8cG9seWdvbiBwb2ludHM9IjUwLDcwIDIwMCwzMCAzNTAsNzAiIGZpbGw9IiNCMjIyMjIiLz4KPHBhdGggZD0iTTUwLDcwIFE3MCw2NSA5MCw3MCBRMU1PLDQ1IDEzMCw3MCBRTU1PLDQ1IDE3MCw3MCBROTU5MCw2NSAyMTAsNzAgUTIzMCw2NSAyNTAsNzAgUTI3MCw2NSAyOTAsNzAgUTMxMCw2NSAzMzAsNzAgTDM1MCw3MCIgc3Ryb2tlPSIjOEIwMDAwIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiLz4KPHJlY3QgeD0iODAiIHk9IjEzMCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIzMCIgZmlsbD0iI0RFQjg4NyIvPgo8cmVjdCB4PSIxMDAiIHk9IjEzMCIgd2lkdGg9IjgiIGhlaWdodD0iMzAiIGZpbGw9IiM4QjQ1MTMiLz4KPHJlY3QgeD0iMTUwIiB5PSIxMzAiIHdpZHRoPSI4IiBoZWlnaHQ9IjMwIiBmaWxsPSIjOEI0NTEzIi8+CjxyZWN0IHg9IjIwMCIgeT0iMTMwIiB3aWR0aD0iOCIgaGVpZ2h0PSIzMCIgZmlsbD0iIzhCNDUxMyIvPgo8cmVjdCB4PSIyNTAiIHk9IjEzMCIgd2lkdGg9IjgiIGhlaWdodD0iMzAiIGZpbGw9IiM4QjQ1MTMiLz4KPHJlY3QgeD0iMzAwIiB5PSIxMzAiIHdpZHRoPSI4IiBoZWlnaHQ9IjMwIiBmaWxsPSIjOEI0NTEzIi8+CjxyZWN0IHg9IjE4NSIgeT0iMTMwIiB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIGZpbGw9IiM2NTQzMjEiLz4KPGNpcmNsZSBjeD0iMjEwIiBjeT0iMTQ1IiByPSIyIiBmaWxsPSIjRkZENzAwIi8+CjxyZWN0IHg9IjkwIiB5PSI5MCIgd2lkdGg9IjM1IiBoZWlnaHQ9IjMwIiBmaWxsPSIjODdDRUZBIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMiIvPgo8cmVjdCB4PSI4NSIgeT0iOTAiIHdpZHRoPSI4IiBoZWlnaHQ9IjMwIiBmaWxsPSIjMjI4QjIyIi8+CjxyZWN0IHg9IjEzMCIgeT0iOTAiIHdpZHRoPSI4IiBoZWlnaHQ9IjMwIiBmaWxsPSIjMjI4QjIyIi8+CjxyZWN0IHg9IjI3NSIgeT0iOTAiIHdpZHRoPSIzNSIgaGVpZ2h0PSIzMCIgZmlsbD0iIzg3Q0VGQSIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iMjcwIiB5PSI5MCIgd2lkdGg9IjgiIGhlaWdodD0iMzAiIGZpbGw9IiMyMjhCMjIiLz4KPHJlY3QgeD0iMzE1IiB5PSI5MCIgd2lkdGg9IjgiIGhlaWdodD0iMzAiIGZpbGw9IiMyMjhCMjIiLz4KPHJlY3QgeD0iMTQwIiB5PSI1MCIgd2lkdGg9IjI1IiBoZWlnaHQ9IjIwIiBmaWxsPSIjODdDRUZBIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMSIvPgo8cmVjdCB4PSIxODAiIHk9IjUwIiB3aWR0aD0iMjUiIGhlaWdodD0iMjAiIGZpbGw9IiM4N0NFRkEiIHN0cm9rZT0iIzMzMyIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxyZWN0IHg9IjIyMCIgeT0iNTAiIHdpZHRoPSIyNSIgaGVpZ2h0PSIyMCIgZmlsbD0iIzg3Q0VGQSIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjEiLz4KPGVsbGlwc2UgY3g9IjMwIiBjeT0iMTQwIiByeD0iOCIgcnk9IjI1IiBmaWxsPSIjMjI4QjIyIi8+CjxlbGxpcHNlIGN4PSIyNSIgY3k9IjEzNSIgcng9IjEyIiByeT0iOCIgZmlsbD0iIzIyOEIyMiIvPgo8ZWxsaXBzZSBjeD0iMzUiIGN5PSIxMzUiIHJ4PSIxMiIgcnk9IjgiIGZpbGw9IiMyMjhCMjIiLz4KPGVsbGlwc2UgY3g9IjMwIiBjeT0iMTMwIiByeD0iMTUiIHJ5PSI2IiBmaWxsPSIjMjI4QjIyIi8+CjxyZWN0IHg9IjI4IiB5PSIxNDAiIHdpZHRoPSI0IiBoZWlnaHQ9IjIwIiBmaWxsPSIjOEI0NTEzIi8+CjxlbGxpcHNlIGN4PSIzNzAiIGN5PSIxNDUiIHJ4PSI2IiByeT0iMjAiIGZpbGw9IiMyMjhCMjIiLz4KPGVsbGlwc2UgY3g9IjM2NiIgY3k9IjE0MiIgcng9IjEwIiByeT0iNiIgZmlsbD0iIzIyOEIyMiIvPgo8ZWxsaXBzZSBjeD0iMzc0IiBjeT0iMTQyIiByeD0iMTAiIHJ5PSI2IiBmaWxsPSIjMjI4QjIyIi8+CjxyZWN0IHg9IjM2OSIgeT0iMTQ1IiB3aWR0aD0iMyIgaGVpZ2h0PSIxNSIgZmlsbD0iIzhCNDUxMyIvPgo8cmVjdCB4PSIyMCIgeT0iMTUwIiB3aWR0aD0iNjAiIGhlaWdodD0iMTUiIGZpbGw9IiNEMkI0OEMiLz4KPHJlY3QgeD0iMzIwIiB5PSIxNTAiIHdpZHRoPSI2MCIgaGVpZ2h0PSIxNSIgZmlsbD0iI0QyQjQ4QyIvPgo8ZWxsaXBzZSBjeD0iMzIwIiBjeT0iNDUiIHJ4PSIxMiIgcnk9IjgiIGZpbGw9IiNDMEMwQzAiLz4KPHJlY3QgeD0iMzE4IiB5PSI0NSIgd2lkdGg9IjQiIGhlaWdodD0iOCIgZmlsbD0iIzY5Njk2OSIvPgo8L3N2Zz4K');">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-semibold text-gray-900">Villa Contemporaine</h3>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-sm font-medium">À vendre</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">📍 Kipé, Ratoma</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="flex space-x-4 text-sm text-gray-500">
+                                <span>🛏️ 4 ch</span>
+                                <span>🚿 3 sdb</span>
+                                <span>📐 180m²</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">450 000 000 GNF</span>
+                            <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Voir détails</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 2 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-gray-100 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Appartement moderne" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src=''; this.alt='Image non disponible'; this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-blue-200 via-indigo-100 to-purple-200 flex items-center justify-center text-gray-600 font-medium\'>🏢 Appartement Moderne</div>';">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-semibold text-gray-900">Appartement Moderne</h3>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-sm font-medium">À louer</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">📍 Kaloum, Conakry</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="flex space-x-4 text-sm text-gray-500">
+                                <span>🛏️ 2 ch</span>
+                                <span>🚿 2 sdb</span>
+                                <span>📐 120m²</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">2 500 000 GNF/mois</span>
+                            <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Voir détails</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 3 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-gray-100 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Maison avec jardin" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src=''; this.alt='Image non disponible'; this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-green-200 via-yellow-100 to-orange-200 flex items-center justify-center text-gray-600 font-medium\'>🏡 Maison avec Jardin</div>';">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-semibold text-gray-900">Maison avec Jardin</h3>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-sm font-medium">À vendre</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">📍 Dixinn, Conakry</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="flex space-x-4 text-sm text-gray-500">
+                                <span>🛏️ 5 ch</span>
+                                <span>🚿 3 sdb</span>
+                                <span>📐 220m²</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">650 000 000 GNF</span>
+                            <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Voir détails</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <button id="voir-tous-biens" class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold">
+                    Voir tous nos biens
+                </button>
+            </div>
+
+            <!-- Section cachée avec tous les biens -->
+            <div id="tous-les-biens" class="hidden mt-16">
+                <h3 class="text-2xl font-bold text-gray-900 mb-8 text-center">Tous nos biens immobiliers</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Bien 4 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                        <div class="h-48 bg-gray-100 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Studio moderne" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src=''; this.alt='Image non disponible'; this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-purple-200 via-pink-100 to-red-200 flex items-center justify-center text-gray-600 font-medium\'>🏠 Studio Moderne</div>';">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-xl font-semibold text-gray-900">Studio Moderne</h3>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-sm font-medium">À louer</span>
+                            </div>
+                            <p class="text-gray-600 mb-4">📍 Matam, Conakry</p>
+                            <div class="flex justify-between items-center mb-4">
+                                <div class="flex space-x-4 text-sm text-gray-500">
+                                    <span>🛏️ 1 ch</span>
+                                    <span>🚿 1 sdb</span>
+                                    <span>📐 45m²</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-blue-600">1 200 000 GNF/mois</span>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Voir détails</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bien 5 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                        <div class="h-48 bg-gray-100 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Villa de luxe" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src=''; this.alt='Image non disponible'; this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-yellow-200 via-orange-100 to-red-200 flex items-center justify-center text-gray-600 font-medium\'>🏰 Villa de Luxe</div>';">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-xl font-semibold text-gray-900">Villa de Luxe</h3>
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-sm font-medium">À vendre</span>
+                            </div>
+                            <p class="text-gray-600 mb-4">📍 Almamya, Kaloum</p>
+                            <div class="flex justify-between items-center mb-4">
+                                <div class="flex space-x-4 text-sm text-gray-500">
+                                    <span>🛏️ 6 ch</span>
+                                    <span>🚿 4 sdb</span>
+                                    <span>📐 350m²</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-blue-600">1 200 000 000 GNF</span>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Voir détails</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bien 6 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                        <div class="h-48 bg-gray-100 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Duplex familial" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src=''; this.alt='Image non disponible'; this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-indigo-200 via-blue-100 to-cyan-200 flex items-center justify-center text-gray-600 font-medium\'>🏘️ Duplex Familial</div>';">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-xl font-semibold text-gray-900">Duplex Familial</h3>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-sm font-medium">À louer</span>
+                            </div>
+                            <p class="text-gray-600 mb-4">📍 Hamdallaye, Ratoma</p>
+                            <div class="flex justify-between items-center mb-4">
+                                <div class="flex space-x-4 text-sm text-gray-500">
+                                    <span>🛏️ 3 ch</span>
+                                    <span>🚿 2 sdb</span>
+                                    <span>📐 140m²</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-blue-600">3 000 000 GNF/mois</span>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Voir détails</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bien 7 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                        <div class="h-48 bg-gray-100 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Maison traditionnelle" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src=''; this.alt='Image non disponible'; this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-green-200 via-teal-100 to-blue-200 flex items-center justify-center text-gray-600 font-medium\'>🏡 Maison Traditionnelle</div>';">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-xl font-semibold text-gray-900">Maison Traditionnelle</h3>
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-sm font-medium">À vendre</span>
+                            </div>
+                            <p class="text-gray-600 mb-4">📍 Madina, Conakry</p>
+                            <div class="flex justify-between items-center mb-4">
+                                <div class="flex space-x-4 text-sm text-gray-500">
+                                    <span>🛏️ 4 ch</span>
+                                    <span>🚿 2 sdb</span>
+                                    <span>📐 200m²</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-blue-600">380 000 000 GNF</span>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Voir détails</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bien 8 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                        <div class="h-48 bg-gray-100 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Penthouse" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src=''; this.alt='Image non disponible'; this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-pink-200 via-purple-100 to-indigo-200 flex items-center justify-center text-gray-600 font-medium\'>🏙️ Penthouse</div>';">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-xl font-semibold text-gray-900">Penthouse Vue Mer</h3>
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-sm font-medium">À vendre</span>
+                            </div>
+                            <p class="text-gray-600 mb-4">📍 Tombo, Kaloum</p>
+                            <div class="flex justify-between items-center mb-4">
+                                <div class="flex space-x-4 text-sm text-gray-500">
+                                    <span>🛏️ 3 ch</span>
+                                    <span>🚿 3 sdb</span>
+                                    <span>📐 250m²</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-blue-600">950 000 000 GNF</span>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Voir détails</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bien 9 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                        <div class="h-48 bg-gray-100 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Appartement familial" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src=''; this.alt='Image non disponible'; this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-orange-200 via-yellow-100 to-green-200 flex items-center justify-center text-gray-600 font-medium\'>🏠 Appartement Familial</div>';">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-xl font-semibold text-gray-900">Appartement Familial</h3>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-sm font-medium">À louer</span>
+                            </div>
+                            <p class="text-gray-600 mb-4">📍 Lambandji, Matoto</p>
+                            <div class="flex justify-between items-center mb-4">
+                                <div class="flex space-x-4 text-sm text-gray-500">
+                                    <span>🛏️ 3 ch</span>
+                                    <span>🚿 2 sdb</span>
+                                    <span>📐 110m²</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-blue-600">2 200 000 GNF/mois</span>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Voir détails</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bien 10 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                        <div class="h-48 bg-gray-100 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Villa avec piscine" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src=''; this.alt='Image non disponible'; this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-cyan-200 via-blue-100 to-indigo-200 flex items-center justify-center text-gray-600 font-medium\'>🏊 Villa avec Piscine</div>';">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-xl font-semibold text-gray-900">Villa avec Piscine</h3>
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-sm font-medium">À vendre</span>
+                            </div>
+                            <p class="text-gray-600 mb-4">📍 Sonfonia, Ratoma</p>
+                            <div class="flex justify-between items-center mb-4">
+                                <div class="flex space-x-4 text-sm text-gray-500">
+                                    <span>🛏️ 5 ch</span>
+                                    <span>🚿 4 sdb</span>
+                                    <span>📐 300m²</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-blue-600">850 000 000 GNF</span>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Voir détails</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bien 11 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                        <div class="h-48 bg-gray-100 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Maison de campagne" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src=''; this.alt='Image non disponible'; this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-green-200 via-lime-100 to-yellow-200 flex items-center justify-center text-gray-600 font-medium\'>🌾 Maison de Campagne</div>';">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-xl font-semibold text-gray-900">Maison de Campagne</h3>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-sm font-medium">À louer</span>
+                            </div>
+                            <p class="text-gray-600 mb-4">📍 Coyah, Kindia</p>
+                            <div class="flex justify-between items-center mb-4">
+                                <div class="flex space-x-4 text-sm text-gray-500">
+                                    <span>🛏️ 4 ch</span>
+                                    <span>🚿 2 sdb</span>
+                                    <span>📐 180m²</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-blue-600">1 800 000 GNF/mois</span>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Voir détails</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bien 12 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                        <div class="h-48 bg-gray-100 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Loft moderne" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src=''; this.alt='Image non disponible'; this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-gray-200 via-slate-100 to-zinc-200 flex items-center justify-center text-gray-600 font-medium\'>🏢 Loft Moderne</div>';">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-xl font-semibold text-gray-900">Loft Moderne</h3>
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-sm font-medium">À vendre</span>
+                            </div>
+                            <p class="text-gray-600 mb-4">📍 Centre-ville, Kaloum</p>
+                            <div class="flex justify-between items-center mb-4">
+                                <div class="flex space-x-4 text-sm text-gray-500">
+                                    <span>🛏️ 2 ch</span>
+                                    <span>🚿 2 sdb</span>
+                                    <span>📐 95m²</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-blue-600">420 000 000 GNF</span>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Voir détails</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bien 13 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                        <div class="h-48 bg-gray-100 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1600607687644-aac4c3eac7f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Résidence sécurisée" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src=''; this.alt='Image non disponible'; this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-red-200 via-pink-100 to-rose-200 flex items-center justify-center text-gray-600 font-medium\'>🔒 Résidence Sécurisée</div>';">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-xl font-semibold text-gray-900">Résidence Sécurisée</h3>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-sm font-medium">À louer</span>
+                            </div>
+                            <p class="text-gray-600 mb-4">📍 Camayenne, Kaloum</p>
+                            <div class="flex justify-between items-center mb-4">
+                                <div class="flex space-x-4 text-sm text-gray-500">
+                                    <span>🛏️ 3 ch</span>
+                                    <span>🚿 2 sdb</span>
+                                    <span>📐 130m²</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-blue-600">3 500 000 GNF/mois</span>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Voir détails</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bien 14 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                        <div class="h-48 bg-gray-100 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Maison jumelée" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src=''; this.alt='Image non disponible'; this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-teal-200 via-cyan-100 to-sky-200 flex items-center justify-center text-gray-600 font-medium\'>🏘️ Maison Jumelée</div>';">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-xl font-semibold text-gray-900">Maison Jumelée</h3>
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-sm font-medium">À vendre</span>
+                            </div>
+                            <p class="text-gray-600 mb-4">📍 Koloma, Ratoma</p>
+                            <div class="flex justify-between items-center mb-4">
+                                <div class="flex space-x-4 text-sm text-gray-500">
+                                    <span>🛏️ 4 ch</span>
+                                    <span>🚿 3 sdb</span>
+                                    <span>📐 160m²</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-blue-600">520 000 000 GNF</span>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Voir détails</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bien 15 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                        <div class="h-48 bg-gray-100 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Bungalow" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src=''; this.alt='Image non disponible'; this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-amber-200 via-orange-100 to-yellow-200 flex items-center justify-center text-gray-600 font-medium\'>🏖️ Bungalow</div>';">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-xl font-semibold text-gray-900">Bungalow Tropical</h3>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-sm font-medium">À louer</span>
+                            </div>
+                            <p class="text-gray-600 mb-4">📍 Rogbané, Conakry</p>
+                            <div class="flex justify-between items-center mb-4">
+                                <div class="flex space-x-4 text-sm text-gray-500">
+                                    <span>🛏️ 2 ch</span>
+                                    <span>🚿 1 sdb</span>
+                                    <span>📐 80m²</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-blue-600">1 500 000 GNF/mois</span>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Voir détails</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <div class="text-center mt-8">
+                    <button id="masquer-biens" class="bg-gray-600 text-white px-8 py-3 rounded-lg hover:bg-gray-700 transition-colors font-semibold">
+                        Masquer la liste
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Nos Services</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Un accompagnement complet pour tous vos projets immobiliers</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="text-center p-8 rounded-xl bg-blue-50 card-hover">
+                    <div class="text-5xl mb-4">🏠</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Vente Immobilière</h3>
+                    <p class="text-gray-600">Estimation gratuite, marketing personnalisé et négociation optimale pour vendre votre bien au meilleur prix.</p>
+                </div>
+
+                <div class="text-center p-8 rounded-xl bg-green-50 card-hover">
+                    <div class="text-5xl mb-4">🔑</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Location & Gestion</h3>
+                    <p class="text-gray-600">Gestion locative complète, recherche de locataires qualifiés et suivi administratif personnalisé.</p>
+                </div>
+
+                <div class="text-center p-8 rounded-xl bg-purple-50 card-hover">
+                    <div class="text-5xl mb-4">💼</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Conseil en Investissement</h3>
+                    <p class="text-gray-600">Analyse de marché, stratégies d'investissement et accompagnement dans vos projets patrimoniaux.</p>
+                </div>
+
+                <div class="text-center p-8 rounded-xl bg-yellow-50 card-hover">
+                    <div class="text-5xl mb-4">📋</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Expertise & Évaluation</h3>
+                    <p class="text-gray-600">Évaluations précises et expertises immobilières réalisées par nos professionnels certifiés.</p>
+                </div>
+
+                <div class="text-center p-8 rounded-xl bg-red-50 card-hover">
+                    <div class="text-5xl mb-4">🏗️</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Immobilier Neuf</h3>
+                    <p class="text-gray-600">Programmes neufs, défiscalisation et accompagnement dans vos achats sur plan.</p>
+                </div>
+
+                <div class="text-center p-8 rounded-xl bg-indigo-50 card-hover">
+                    <div class="text-5xl mb-4">⚖️</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Accompagnement Juridique</h3>
+                    <p class="text-gray-600">Conseil juridique, rédaction d'actes et sécurisation de vos transactions immobilières.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="apropos" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">À Propos de Kocam Immo</h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Depuis plus de 15 ans, Kocam Immo accompagne ses clients dans leurs projets immobiliers avec passion et expertise. Notre équipe de professionnels qualifiés met tout en œuvre pour vous offrir un service personnalisé et de qualité.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="text-2xl mr-4">✅</div>
+                            <span class="text-gray-700">Plus de 1000 transactions réussies</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="text-2xl mr-4">🏆</div>
+                            <span class="text-gray-700">Équipe certifiée et expérimentée</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="text-2xl mr-4">🤝</div>
+                            <span class="text-gray-700">Accompagnement personnalisé</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="text-2xl mr-4">📱</div>
+                            <span class="text-gray-700">Outils digitaux innovants</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl p-12 text-white text-center">
+                    <div class="text-6xl mb-6">🏢</div>
+                    <h3 class="text-2xl font-bold mb-4">Notre Agence</h3>
+                    <p class="mb-6">Située au cœur de Paris, notre agence vous accueille dans un cadre moderne et chaleureux.</p>
+                    <div class="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                            <div class="text-3xl font-bold">15+</div>
+                            <div class="text-sm opacity-90">Années d'expérience</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold">1000+</div>
+                            <div class="text-sm opacity-90">Clients satisfaits</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold">50+</div>
+                            <div class="text-sm opacity-90">Biens par mois</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold">98%</div>
+                            <div class="text-sm opacity-90">Taux de satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Contactez-Nous</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Notre équipe est à votre disposition pour répondre à toutes vos questions</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <div class="flex items-start">
+                        <div class="text-3xl mr-4">📍</div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">Adresse</h3>
+                            <p class="text-gray-600">Koloma<br>Conakry, Guinée</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="text-3xl mr-4">📞</div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">Téléphone</h3>
+                            <p class="text-gray-600">+224 623 459 814</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="text-3xl mr-4">💬</div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">WhatsApp</h3>
+                            <a href="https://wa.me/224623459814" target="_blank" class="text-green-600 hover:text-green-700 font-medium transition-colors">
+                                +224 623 459 814
+                            </a>
+                            <p class="text-sm text-gray-500 mt-1">Cliquez pour nous contacter directement</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="text-3xl mr-4">✉️</div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">Email</h3>
+                            <p class="text-gray-600">mbembariveracamara@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="text-3xl mr-4">🕒</div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">Horaires</h3>
+                            <p class="text-gray-600">
+                                Lundi - Vendredi: 24h/24
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="bg-gray-50 rounded-xl p-8">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Envoyez-nous un message</h3>
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                        <p class="text-blue-800 text-sm">
+                            <strong>Démo :</strong> Ce formulaire est à des fins de démonstration uniquement. Les messages ne seront pas envoyés.
+                        </p>
+                    </div>
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Prénom</label>
+                                <input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Votre prénom">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nom</label>
+                                <input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Votre nom">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="votre@email.com">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Téléphone</label>
+                            <input type="tel" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Votre numéro">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Sujet</label>
+                            <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option>Vente d'un bien</option>
+                                <option>Achat d'un bien</option>
+                                <option>Location</option>
+                                <option>Gestion locative</option>
+                                <option>Estimation</option>
+                                <option>Autre</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                            <textarea rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Décrivez votre projet..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold">
+                            Envoyer le message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <svg width="32" height="32" viewBox="0 0 40 40" class="mr-3">
+                            <!-- Fond du logo -->
+                            <circle cx="20" cy="20" r="20" fill="#2563eb"/>
+                            <!-- Maison principale -->
+                            <path d="M8 24 L20 12 L32 24 L32 32 L8 32 Z" fill="#ffffff"/>
+                            <!-- Toit -->
+                            <path d="M6 24 L20 10 L34 24 L32 24 L20 12 L8 24 Z" fill="#1d4ed8"/>
+                            <!-- Porte -->
+                            <rect x="17" y="26" width="6" height="6" fill="#1d4ed8"/>
+                            <!-- Poignée -->
+                            <circle cx="21.5" cy="29" r="0.5" fill="#ffffff"/>
+                            <!-- Fenêtres -->
+                            <rect x="11" y="20" width="4" height="4" fill="#3b82f6" rx="0.5"/>
+                            <rect x="25" y="20" width="4" height="4" fill="#3b82f6" rx="0.5"/>
+                            <!-- Croix des fenêtres -->
+                            <line x1="13" y1="20" x2="13" y2="24" stroke="#ffffff" stroke-width="0.5"/>
+                            <line x1="11" y1="22" x2="15" y2="22" stroke="#ffffff" stroke-width="0.5"/>
+                            <line x1="27" y1="20" x2="27" y2="24" stroke="#ffffff" stroke-width="0.5"/>
+                            <line x1="25" y1="22" x2="29" y2="22" stroke="#ffffff" stroke-width="0.5"/>
+                            <!-- Cheminée -->
+                            <rect x="26" y="14" width="3" height="6" fill="#dc2626"/>
+                            <rect x="25.5" y="13.5" width="4" height="1" fill="#dc2626"/>
+                        </svg>
+                        <span class="text-xl font-bold">Kocam Immo</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Votre partenaire immobilier de confiance depuis plus de 15 ans.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">📘</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">📷</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">🐦</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">💼</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Services</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Vente immobilière</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Location</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Gestion locative</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Estimation</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Liens utiles</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">À propos</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Nos biens</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Mentions légales</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>📍 Koloma</li>
+                        <li>Conakry, Guinée</li>
+                        <li>📞 +224 623 459 814</li>
+                        <li>💬 <a href="https://wa.me/224623459814" target="_blank" class="hover:text-green-400 transition-colors">WhatsApp</a></li>
+                        <li>✉️ mbembariveracamara@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Kocam Immo. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling function
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                scrollToSection(targetId);
+                
+                // Close mobile menu if open
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Form submission handler
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Merci pour votre message ! Notre équipe vous contactera bientôt. (Ceci est une démonstration)');
+        });
+
+        // Search functionality
+        document.querySelector('button:contains("🔍 Rechercher")') && document.querySelector('button').addEventListener('click', function() {
+            alert('Recherche lancée ! (Fonctionnalité de démonstration)');
+        });
+
+        // Property details buttons
+        document.querySelectorAll('button:contains("Voir détails")').forEach(button => {
+            button.addEventListener('click', function() {
+                alert('Redirection vers les détails du bien (Fonctionnalité de démonstration)');
+            });
+        });
+
+        // Voir tous les biens functionality
+        const voirTousBiensBtn = document.getElementById('voir-tous-biens');
+        const masquerBiensBtn = document.getElementById('masquer-biens');
+        const tousLesBiens = document.getElementById('tous-les-biens');
+
+        voirTousBiensBtn.addEventListener('click', function() {
+            tousLesBiens.classList.remove('hidden');
+            tousLesBiens.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            voirTousBiensBtn.textContent = 'Masquer la liste';
+            voirTousBiensBtn.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+            voirTousBiensBtn.classList.add('bg-gray-600', 'hover:bg-gray-700');
+            
+            // Change functionality to hide
+            voirTousBiensBtn.onclick = function() {
+                tousLesBiens.classList.add('hidden');
+                voirTousBiensBtn.textContent = 'Voir tous nos biens';
+                voirTousBiensBtn.classList.remove('bg-gray-600', 'hover:bg-gray-700');
+                voirTousBiensBtn.classList.add('bg-blue-600', 'hover:bg-blue-700');
+                voirTousBiensBtn.onclick = arguments.callee.caller;
+            };
+        });
+
+        masquerBiensBtn.addEventListener('click', function() {
+            tousLesBiens.classList.add('hidden');
+            voirTousBiensBtn.textContent = 'Voir tous nos biens';
+            voirTousBiensBtn.classList.remove('bg-gray-600', 'hover:bg-gray-700');
+            voirTousBiensBtn.classList.add('bg-blue-600', 'hover:bg-blue-700');
+            document.getElementById('biens').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9741b64103974391',t:'MTc1NjAyNjU3OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
